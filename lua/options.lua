@@ -27,9 +27,9 @@ local opts = {
   scrolloff = 20,
   confirm = true,
   title = true,
-  titlestring = 'Nvim (%{getcwd()}) - %t',
+  titlestring = 'Nvim - %f',
   shortmess = 'ltToOCFI',
-  guifont = 'JetBrainsMono Nerd Font Mono:h14'
+  guifont = 'JetBrainsMono Nerd Font Mono:h14',
 }
 -- set each opt
 for k, v in pairs(opts) do
