@@ -45,7 +45,11 @@ kmap('<C-S-down>', '<Plug>(copilot-previous)', 'Cycle to the previous Copilot su
 
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
-kmap('<Esc>', '<cmd>nohlsearch<CR>')
+kmap('<Esc>', function()
+  vim.cmd("nohlsearch")
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, 'clear search highlights and multicursors')
 -- disable the default behavior of 's'
 kmap('s', '<Nop>')
 -- visual block mode without <C-v> because windows
