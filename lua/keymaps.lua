@@ -43,6 +43,9 @@ kmap('<C-S-right>', '<Plug>(copilot-accept-word)', 'Accept Copilot suggestion wo
 kmap('<C-S-up>', '<Plug>(copilot-next)', 'Cycle to the next Copilot suggestion', 'i')
 kmap('<C-S-down>', '<Plug>(copilot-previous)', 'Cycle to the previous Copilot suggestion', 'i')
 
+-- ctrl-BS in insert mode to delete the previous word
+kmap('<C-BS>', '<C-w>', 'delete previous word', 'i')
+
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
 kmap('<Esc>', function()
